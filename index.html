@@ -401,12 +401,21 @@ class CubeEngine{
    2. ESCENA
    ================================================================ */
 
-/* Los hex se definen en sRGB (como se ven) y se convierten a lineal al crear
+/* Esquema occidental estándar. El orden del arreglo sigue el índice de cara
+   que asigna el motor: 0=derecha(+x) 1=izquierda(-x) 2=arriba(+y)
+   3=abajo(-y) 4=frente(+z) 5=atrás(-z).
+   Con blanco arriba y verde al frente, el rojo va a la derecha. Los pares
+   opuestos (blanco-amarillo, rojo-naranjo, verde-azul) son lo que hace que
+   el cubo sea válido; el resto es convención, pero es la que la gente espera.
+
+   Los hex se definen en sRGB (como se ven) y se convierten a lineal al crear
    el material. Sin esta conversión, three.js los toma como lineales y al
    codificar la salida a sRGB los canales oscuros suben más que los claros:
    el resultado es un color lavado y sin saturación. */
-const COLORS = [0xfbfbf8, 0xffd400, 0xf02a20, 0xff7a00, 0x2a6bff, 0x00bf63];
-const CSS_COLORS = ['#fbfbf8','#ffd400','#f02a20','#ff7a00','#2a6bff','#00bf63'];
+const COLORS     = [ 0xf02a20, 0xff7a00, 0xfbfbf8, 0xffd400, 0x00bf63, 0x2a6bff ];
+const CSS_COLORS = ['#f02a20','#ff7a00','#fbfbf8','#ffd400','#00bf63','#2a6bff'];
+//                    rojo      naranjo   blanco    amarillo  verde     azul
+//                    derecha   izquierda arriba    abajo     frente    atrás
 const sRGB = hex => new THREE.Color(hex).convertSRGBToLinear();
 const CUBE_SIZE = 2.7;
 
